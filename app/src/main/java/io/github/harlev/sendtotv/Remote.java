@@ -1,4 +1,4 @@
-package com.gathin.beam;
+package io.github.harlev.sendtotv;
 
 import android.os.Handler;
 import android.os.Looper;

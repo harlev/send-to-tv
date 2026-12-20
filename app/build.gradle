@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.gathin.beam'
+    namespace 'io.github.harlev.sendtotv'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.gathin.beam'
+        applicationId 'io.github.harlev.sendtotv'
         minSdk 26
         targetSdk 34
         versionCode 1

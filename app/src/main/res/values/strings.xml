@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Send to TV</string>
     <string name="idle_title">Ready for a video</string>
-    <string name="idle_hint">In Chrome on your Mac, open the video\'s page, start playing it, then click the Send to TV button.</string>
+    <string name="idle_hint">In Chrome on your computer, open the video\'s page, start playing it, then click the Send to TV button.</string>
     <string name="error">Couldn\'t play this video: %1$s</string>
     <string name="channel">Receiver</string>
     <string name="listening">Listening for videos from your browser</string>

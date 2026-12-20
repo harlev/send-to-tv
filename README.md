@@ -10,7 +10,7 @@ blurry and choppy. This sends the video stream itself:
   `.html` pages); the popup then checks what the playing frame fetched for one that starts like a
   playlist. The popup's **Send to TV** button hands the best stream to the TV, starting where the page
   was, and pauses the page. The popup then works as a remote: ±10/30 s, play/pause, stop.
-- `app/`, the TV app `com.gathin.beam`. A foreground service (started at boot and whenever the app
+- `app/`, the TV app `io.github.harlev.sendtotv`. A foreground service (started at boot and whenever the app
   opens) serves a small HTTP API on port 8765. Media3 ExoPlayer plays the stream with the page's
   headers.
 
@@ -60,8 +60,8 @@ once with `adb pair <TV address>:<pairing port> <code>`; `adb mdns services` lis
 adb connect <TV address>:<port>
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 # Lets a video sent from the computer open the player while another app is on screen:
-adb shell appops set com.gathin.beam SYSTEM_ALERT_WINDOW allow
-adb shell am start -n com.gathin.beam/.PlayerActivity
+adb shell appops set io.github.harlev.sendtotv SYSTEM_ALERT_WINDOW allow
+adb shell am start -n io.github.harlev.sendtotv/.PlayerActivity
 ```
 
 The app's screen on the TV shows its address.
