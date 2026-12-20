@@ -1,0 +1,16 @@
+# Machine-specific (Android SDK path)
+local.properties
+# Build output
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+# Signing keys
+*.jks
+*.keystore
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

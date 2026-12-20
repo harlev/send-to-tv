@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180 launcher tile: a play triangle in a screen, on a blue gradient. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="315" android:startColor="#FF1E3A8A" android:endColor="#FF0EA5E9" />
+        </shape>
+    </item>
+    <item android:width="120dp" android:height="120dp" android:gravity="center">
+        <vector android:width="120dp" android:height="120dp" android:viewportWidth="24" android:viewportHeight="24">
+            <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.5"
+                android:pathData="M3,5h18v12h-18z M8,21h8 M12,17v4" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M10,8.5v5l4.5,-2.5z" />
+        </vector>
+    </item>
+</layer-list>

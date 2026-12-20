@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Send to TV",
+  "version": "1.1",
+  "description": "Sends the video playing on this page to the Send to TV app on the Chromecast, at full quality.",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icon32.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "32": "icon32.png",
+    "128": "icon128.png"
+  }
+}
