@@ -4,6 +4,14 @@ Plays the video from a page in Chrome on an Android TV (or Google TV / Chromecas
 full quality. Chrome's "Cast tab" is a live screen recording, re-compressed on the computer, so it's
 blurry and choppy. This sends the video stream itself:
 
+```mermaid
+flowchart LR
+  page["Video page in Chrome"] -- "stream address,<br/>headers, captions" --> ext["Send to TV<br/>extension"]
+  ext -- "POST /play<br/>(home network)" --> app["Send to TV app<br/>on the TV"]
+  app -- "fetches the stream<br/>with the page's headers" --> server["Video server"]
+  ext -. "remote: seek, pause,<br/>captions, stop" .-> app
+```
+
 - `extension/`, a Chrome extension. It watches the tab's requests for video streams (HLS `.m3u8`,
   DASH `.mpd`, whole video files) along with the headers the site sent (cookies, referer, user
   agent). Some sites disguise their playlist (no `.m3u8`, served as text, the video pieces as
@@ -30,6 +38,12 @@ Doesn't work for DRM-protected services (Netflix, Disney+, ...): the stream is e
 Some sites put an access token in the playlist's address (`?token=...`) that their player adds to every
 later request; the TV adds the first address's parameters to requests to the same server too.
 
+## Use it for what you may watch
+
+Send to TV plays on your TV what your browser is already allowed to play: it doesn't unlock anything.
+Use it with video you have the right to watch. It doesn't get around DRM or paywalls, and isn't meant
+to download or redistribute video.
+
 ## TV remote
 
 OK shows the controls. Left / right skip 10 s back / forward. Up turns captions on / off (the gear in
@@ -50,6 +64,16 @@ No authentication: anything on the home network can send the TV a video. Use it 
 
 ## Install
 
+The quickest way is the latest [release](../../releases/latest): `send-to-tv.apk` for the TV and
+`send-to-tv-extension.zip` for Chrome.
+
+- TV: install the APK with `adb install -r send-to-tv.apk` (see below for connecting `adb`), then run
+  the `appops` and `am start` lines below.
+- Chrome: unzip the extension, then `chrome://extensions`, turn on Developer mode, **Load unpacked**,
+  pick the unzipped folder.
+
+### Build it yourself
+
 Needs JDK 17, the Android SDK (set `sdk.dir` in `local.properties`, or `ANDROID_HOME`) and `adb`.
 
 TV: turn on Developer options and USB / network debugging (on newer TVs, **Wireless debugging**: pair
@@ -58,7 +82,7 @@ once with `adb pair <TV address>:<pairing port> <code>`; `adb mdns services` lis
 ```sh
 ./gradlew assembleDebug
 adb connect <TV address>:<port>
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/debug/app-debug.apk   # or the release's send-to-tv.apk
 # Lets a video sent from the computer open the player while another app is on screen:
 adb shell appops set io.github.harlev.sendtotv SYSTEM_ALERT_WINDOW allow
 adb shell am start -n io.github.harlev.sendtotv/.PlayerActivity
